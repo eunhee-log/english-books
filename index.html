@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#FFF6EA">
 <title>우리집 영어책 서랍 · ORT 1~9단계 65권 무료 영상 + 독서 체크표</title>
 <meta name="description" content="옥스퍼드 리딩 트리(ORT) 1~9단계 대표 그림책과 노부영·파닉스 입문 그림책을 유튜브 영상으로 한 권씩. 본 책은 체크하면 아이가 어디까지 봤는지 한눈에 보여요. 전부 무료.">
@@ -368,6 +369,179 @@ a{color:inherit;text-decoration:none}
 .foot code{font-family:inherit}
 .foot button{font-size:10.8px;font-weight:800;color:#A9754F;text-decoration:underline;padding:0}
 
+/* ---------- TOPBAR BUTTONS / QUOTA ---------- */
+.parent-btn{
+  display:inline-flex;align-items:center;gap:4px;background:#fff;border:1.5px solid var(--line);
+  border-radius:999px;padding:7px 11px;font-size:12px;font-weight:850;color:var(--ink-soft);
+  box-shadow:0 2px 8px rgba(120,86,54,.07);white-space:nowrap;flex:none;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none
+}
+.parent-btn:active{transform:scale(.97)}
+.day-pill b{color:var(--coral-dark)}
+.day-pill.zero{background:#EFE7DC}
+.day-pill.zero b{color:var(--ink-faint)}
+.quota{
+  display:flex;align-items:center;gap:10px;margin:13px 0 0;padding:11px 13px;flex-wrap:wrap;
+  background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)
+}
+.quota .q-dots{display:flex;gap:5px;flex:none}
+.quota .q-dots .dot{width:11px;height:11px;border-radius:99px;background:#EFE1CF}
+.quota .q-dots .dot.on{background:var(--coral)}
+.quota .q-text{font-size:12.5px;font-weight:800;color:var(--ink-soft);flex:1;min-width:150px;line-height:1.45}
+.quota .q-left{font-size:11.5px;font-weight:800;color:var(--ink-soft);white-space:nowrap}
+.quota .q-left b{font-size:15px;color:var(--coral-dark);margin:0 1px}
+.quota.warn{border-color:#F7D3BC;background:#FFF6EE}
+.quota.hot{border-color:#F4B7A4;background:#FFECE5}
+.quota.hot .q-text{color:#B5442B}
+.quota.done{background:#EFE7DC;border-color:#E4D5C3}
+.quota.done .q-text{color:var(--ink-soft)}
+#stageView.dim .book{opacity:.55}
+#stageView.dim .book .chk{opacity:.6}
+.book .tap{width:100%;text-align:left;font:inherit;color:inherit;padding:0;background:none;cursor:pointer}
+
+/* ---------- PLAYER SCREEN ---------- */
+.screen{
+  position:fixed;inset:0;z-index:70;overflow-y:auto;display:none;flex-direction:column;
+  background:linear-gradient(180deg,#241C19 0%,#33261F 60%,#3F2E25 100%)
+}
+.screen.on{display:flex}
+.player-top{display:flex;align-items:center;gap:10px;padding:12px 16px 6px;max-width:860px;width:100%;margin:0 auto;color:#fff}
+.player-top .icon-btn{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+.player-meta{flex:1;min-width:0}
+.player-meta .t{font-size:14.5px;font-weight:850;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-meta .s{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.6);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-today{flex:none;background:rgba(255,255,255,.14);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:850;color:#fff}
+.stage-wrap{flex:1;display:flex;justify-content:center;padding:10px 12px 30px}
+.stage-inner{width:100%;max-width:860px}
+.player-shell{
+  position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden;
+  border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.35)
+}
+.player-shell:fullscreen{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+.player-shell:-webkit-full-screen{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+.player-shell #ytmount{position:absolute;inset:0;width:100%;height:100%}
+.player-shell iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tap-hint{position:absolute;inset:0;z-index:7;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.28);cursor:pointer}
+.tap-hint.show{display:flex}
+.tap-hint .btn-solid{font-size:15px;padding:13px 20px}
+.shield-top{
+  position:absolute;top:0;left:0;right:0;height:15%;min-height:46px;z-index:5;
+  background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0));
+  pointer-events:auto;cursor:default
+}
+/* 광고가 나오는 동안은 건너뛰기 버튼을 누를 수 있게 가림막을 치운다 */
+.player-shell.ad .shield-top,.player-shell.ad .shield-br{display:none}
+.shield-br{position:absolute;right:0;bottom:0;width:30%;height:60px;z-index:5;cursor:default}
+.shield-bottom{
+  position:absolute;left:0;right:0;bottom:0;z-index:6;padding:18px 16px 16px;
+  background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,0));
+  display:none;align-items:flex-end;justify-content:space-between;gap:12px;pointer-events:auto
+}
+.shield-bottom.show{display:flex}
+.pause-note{color:#fff;font-size:13px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.pause-note b{display:block;font-size:15px;font-weight:850;margin-bottom:2px}
+.pause-actions{display:flex;gap:8px;flex:0 0 auto}
+.btn-ghost{background:rgba(255,255,255,.16);color:#fff;border-radius:12px;padding:10px 13px;font-size:13px;font-weight:800;backdrop-filter:blur(6px)}
+.btn-solid{background:var(--coral);color:#fff;border-radius:12px;padding:11px 16px;font-size:13.5px;font-weight:850;box-shadow:0 6px 16px rgba(244,121,91,.35)}
+.error-card{
+  position:absolute;inset:0;background:#241C19;color:#fff;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;z-index:9
+}
+.error-card .big{font-size:34px}
+.error-card h3{margin:0;font-size:16px}
+.error-card p{margin:0;color:rgba(255,255,255,.6);font-size:12.5px;line-height:1.6}
+.order-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;color:#fff}
+.order-chip{background:rgba(255,255,255,.12);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:800;color:#fff;flex:none}
+.order-chip b{color:#FFD9A8}
+.order-next{flex:1;min-width:110px;font-size:12px;font-weight:700;color:rgba(255,255,255,.65);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.auto-btn{flex:none;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:850;background:rgba(255,255,255,.12);color:#fff}
+.auto-btn.on{background:var(--mint);color:#fff}
+.player-foot{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.player-foot .btn-ghost{background:rgba(255,255,255,.12)}
+.player-foot .btn-ghost.primary{background:var(--coral);box-shadow:0 5px 14px rgba(244,121,91,.3)}
+.player-foot .btn-ghost:disabled{opacity:.35}
+.mini-note{color:rgba(255,255,255,.45);font-size:11.5px;margin-top:12px;text-align:center;line-height:1.6}
+.last-banner{display:none;margin-top:10px;background:#FFF3E0;border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:800;color:#8A4B33;text-align:center}
+.last-banner.show{display:block}
+
+/* ---------- MODALS ---------- */
+.modal{
+  position:fixed;inset:0;z-index:100;background:rgba(40,30,26,.55);backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;padding:18px
+}
+.modal.open{display:flex}
+.modal-card{
+  background:#fff;border-radius:24px;width:100%;max-width:420px;padding:24px 22px 20px;box-shadow:var(--shadow-lg);
+  max-height:92vh;display:flex;flex-direction:column
+}
+.modal-card h3{margin:0 0 4px;font-size:19px;letter-spacing:-.5px;font-weight:850}
+.modal-card .desc{margin:0 0 14px;color:var(--ink-soft);font-size:13px;font-weight:600;line-height:1.55}
+.qbox{background:var(--bg2);border-radius:16px;padding:20px 16px;text-align:center;margin-bottom:14px}
+.qbox .q{font-size:26px;font-weight:850;letter-spacing:-.5px}
+.qbox .hint{font-size:12px;color:var(--ink-soft);font-weight:650;margin-top:6px}
+.answer{
+  width:100%;border:2px solid var(--line);border-radius:14px;padding:13px 14px;font-size:19px;font-weight:800;
+  text-align:center;outline:none;background:#fff
+}
+.answer:focus{border-color:var(--coral)}
+.wrong{animation:shake .3s;border-color:#E85D4A !important}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.modal-actions{display:flex;gap:9px;margin-top:14px}
+.modal-actions button{flex:1;border-radius:14px;padding:13px;font-size:14px;font-weight:800}
+.btn-cancel{background:#F4ECE2;color:var(--ink-soft)}
+.btn-ok{background:var(--ink);color:#fff}
+.panel-err{color:#D9482F;font-size:12.5px;font-weight:700;margin-top:9px;min-height:17px;text-align:center}
+#parentPanel .modal-card{max-width:640px;padding:0;overflow:hidden;height:min(92vh,860px)}
+.pp-head{display:flex;align-items:center;gap:10px;padding:18px 20px 14px;border-bottom:1px solid var(--line);flex:0 0 auto}
+.pp-head h3{margin:0;font-size:17px}
+.pp-head .badge-p{background:#EFE7DC;color:#6B594B;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:999px}
+.pp-head .close{margin-left:auto;width:34px;height:34px;border-radius:11px;background:#F4ECE2;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--ink-soft)}
+.pp-body{overflow-y:auto;padding:16px 20px 26px;display:flex;flex-direction:column;gap:16px;-webkit-overflow-scrolling:touch}
+.pp-section{border:1px solid var(--line);border-radius:18px;padding:15px 15px 14px;background:#FFFDFA}
+.pp-section h4{margin:0 0 3px;font-size:13.5px;letter-spacing:-.2px;display:flex;align-items:center;gap:6px}
+.pp-section .sub{font-size:11.5px;color:var(--ink-soft);font-weight:650;margin:0 0 12px;line-height:1.5}
+.stat-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stat-big{font-size:30px;font-weight:900;letter-spacing:-1px}
+.stat-big small{font-size:14px;color:var(--ink-soft);font-weight:750;letter-spacing:0}
+.stepper{display:flex;align-items:center;gap:0;background:#fff;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.stepper button{width:44px;height:44px;font-size:20px;font-weight:800;color:var(--ink-soft)}
+.stepper .val{min-width:52px;text-align:center;font-size:18px;font-weight:850}
+.btn-mini{background:#F4ECE2;color:var(--ink);border-radius:11px;padding:10px 13px;font-size:12.5px;font-weight:800}
+.btn-mini.warn{background:#FDECE8;color:#C1472F}
+.series-toggle{display:flex;flex-direction:column;gap:7px;max-height:290px;overflow-y:auto;padding-right:2px}
+.strow{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #F3E7D9;border-radius:12px;padding:8px 10px}
+.strow .stn{flex:1;min-width:0;font-size:12.5px;font-weight:750}
+.strow .stc{font-size:10.5px;font-weight:700;color:var(--ink-soft);flex:0 0 auto}
+.strow.off .stn{color:#B6A493}
+.strow.off{opacity:.72}
+.switch{width:46px;height:26px;border-radius:99px;background:#E4D3BF;position:relative;flex:0 0 auto;transition:background .18s}
+.switch i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .18s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch[aria-checked="true"]{background:var(--mint)}
+.switch[aria-checked="true"] i{left:23px}
+.cute{max-width:400px;text-align:center;padding:26px 22px 20px}
+.cute-emoji{font-size:52px;line-height:1;display:block;margin-bottom:6px}
+.cute h3{margin:6px 0 8px;font-size:19px}
+.cute .desc{font-size:13.5px;font-weight:700;color:var(--ink-soft);line-height:1.6;margin:0}
+.cute .modal-actions{flex-direction:column;margin-top:18px;gap:8px}
+.cute .modal-actions button{width:100%;padding:14px;font-size:14.5px}
+.pp-foot{text-align:center;font-size:11px;color:#BCAB9A;font-weight:650;line-height:1.6}
+.lp-ring{
+  position:fixed;left:50%;bottom:36px;transform:translateX(-50%);z-index:200;display:none;
+  align-items:center;gap:9px;background:rgba(42,31,25,.92);color:#fff;padding:10px 14px;border-radius:999px;
+  font-size:11.5px;font-weight:800;white-space:nowrap
+}
+.lp-ring.show{display:flex}
+.lp-ring .bar{width:74px;height:6px;border-radius:99px;background:rgba(255,255,255,.24);overflow:hidden}
+.lp-ring .bar i{display:block;height:100%;width:0%;background:var(--sun);border-radius:99px}
+@media(max-width:520px){
+  .brand .logo{font-size:16px}
+  .brand .sub{display:none}
+  .parent-btn{padding:7px 9px;font-size:11.5px}
+  .count-pill{padding:5px 9px;font-size:11.5px;gap:4px}
+  .total-pill{display:none}
+  .tabs-outer{top:56px}
+}
+
 /* ---------- TOAST ---------- */
 .toast{
   position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
@@ -387,14 +561,16 @@ a{color:inherit;text-decoration:none}
       <div class="sub">ORT 1~9단계 · 한 권씩 체크하며</div>
     </div>
     <div class="spacer"></div>
-    <div class="count-pill"><span id="topCount">0</span><span>/</span><b>65</b><span>권</span></div>
+    <div class="count-pill day-pill" id="dayPill" title="오늘 남은 편수"><span>오늘</span><b id="topLeft">3</b><span>편 남음</span></div>
+    <div class="count-pill total-pill"><span id="topCount">0</span><span>/</span><b>65</b><span>권</span></div>
+    <button class="parent-btn" id="parentBtnHome" type="button" aria-label="보호자 설정 (3초 길게 누르기)">🔒 보호자</button>
   </div>
 </header>
 
 <main class="wrap">
   <section class="hero">
     <h1>영어 그림책, <em>서랍</em>에서<br>한 권씩 꺼내 보세요</h1>
-    <p class="lead">ORT 1~9단계 대표 그림책 <b>53권</b>과 노부영·파닉스 입문 <b>12권</b>.<br>누르면 바로 유튜브로 열리고, 본 책은 체크해 두면 돼요.</p>
+    <p class="lead">ORT 1~9단계 대표 그림책 <b>53권</b>과 노부영·파닉스 입문 <b>12권</b>.<br>누르면 서랍 안에서 바로 재생되고, 본 책은 체크해 두면 돼요.</p>
     <a class="xlink" href="https://eunhee-log.github.io/urijip-video/" aria-label="우리집 영상서랍으로 이동 — 무료 워크지 10쪽"><span class="x-ico" aria-hidden="true">📺</span><span>영상서랍 · 무료 워크지 10쪽</span><span class="x-go" aria-hidden="true">→</span></a>
     <div class="chips">
       <div class="chip accent">🎬 전부 <b>무료</b> 영상</div>
@@ -404,6 +580,12 @@ a{color:inherit;text-decoration:none}
     <div class="notice">
       <span class="ico">💡</span>
       <div>체크 표시는 이 기기에만 저장돼요. 보고 나서 하나씩 체크하면 아이가 어디까지 봤는지 한눈에 보여요.</div>
+    </div>
+
+    <div class="quota" id="quotaBanner">
+      <div class="q-dots" id="quotaDots"></div>
+      <div class="q-text" id="quotaText">오늘 3편까지 볼 수 있어요</div>
+      <div class="q-left">남은 편수 <b id="quotaLeft">3</b>편</div>
     </div>
 
     <div class="continue hidden" id="contBox">
@@ -557,17 +739,170 @@ a{color:inherit;text-decoration:none}
   </div>
 
   <div class="foot">
-    <p>영상은 각 채널의 유튜브 공개 영상으로 연결돼요.<br>영상의 권리는 원작자와 채널에 있습니다.</p>
+    <p>영상은 각 채널의 유튜브 공개 영상으로 서랍 안에서 재생돼요.<br>영상의 권리는 원작자와 채널에 있습니다.</p>
     <p>체크와 이어보기 기록은 이 브라우저에만 저장되고,<br>어디에도 전송되지 않아요.</p>
     <p class="footline"><button id="resetBtn">체크 기록 지우기</button> · 우리집 시리즈 Vol.2 · 영어책 서랍</p>
   </div>
 </main>
 
+<!-- ================= PLAYER ================= -->
+<section id="playerScreen" class="screen" aria-label="영어책 영상 재생" aria-hidden="true">
+  <div class="player-top">
+    <button class="icon-btn" id="pBack" type="button" aria-label="목록으로">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="player-meta">
+      <div class="t" id="pTitle">영어책</div>
+      <div class="s" id="pSeries"></div>
+    </div>
+    <div class="player-today" id="pToday">0/3</div>
+  </div>
+
+  <div class="stage-wrap">
+    <div class="stage-inner">
+      <div class="player-shell" id="playerShell">
+        <div id="ytmount"></div>
+        <div class="tap-hint" id="tapHint"><button class="btn-solid" id="tapPlay" type="button">▶ 탭해서 재생</button></div>
+        <div class="shield-top"></div>
+        <div class="shield-br" title=""></div>
+        <div class="shield-bottom" id="pauseShield">
+          <div class="pause-note" id="pauseNote"><b>잠깐 쉬는 중이에요</b>이어서 볼까요?</div>
+          <div class="pause-actions">
+            <button class="btn-ghost" id="pauseStop" type="button">그만 보기</button>
+            <button class="btn-solid" id="pauseResume" type="button">계속 보기</button>
+          </div>
+        </div>
+      </div>
+      <div class="last-banner" id="lastBanner">⏰ 마지막 1편이에요! 이 영상이 끝나면 오늘의 영어책 서랍이 닫혀요.</div>
+      <div class="order-row">
+        <div class="order-chip" id="pOrder">1단계 · 1 / 6번째</div>
+        <div class="order-next" id="pNextTitle"></div>
+        <button class="auto-btn on" id="autoNextBtn" type="button" aria-pressed="true">🔁 다음 편 자동 재생 ON</button>
+      </div>
+      <div class="player-foot">
+        <button class="btn-ghost" id="seekBack" type="button">⏪ 10초</button>
+        <button class="btn-ghost" id="seekFwd" type="button">10초 ⏩</button>
+        <button class="btn-ghost" id="toggleFs" type="button">⛶ 크게 보기</button>
+        <button class="btn-ghost primary" id="pNext" type="button">다음 편 ▶</button>
+        <button class="btn-ghost" id="pStop" type="button">그만 보기</button>
+      </div>
+      <p class="mini-note">영상이 끝나면 저절로 다음 책으로 넘어가요.<br>유튜브 추천 영상은 나오지 않아요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARENT GATE ================= -->
+<div class="modal" id="gateModal">
+  <div class="modal-card">
+    <h3>보호자 확인</h3>
+    <p class="desc">어른만 풀 수 있는 문제예요. 계산해서 답을 적어 주세요.</p>
+    <div class="qbox">
+      <div class="q" id="gateQ">36 + 27 = ?</div>
+      <div class="hint">답을 숫자로 적고 확인을 눌러 주세요</div>
+    </div>
+    <input class="answer" id="gateAnswer" type="text" inputmode="numeric" autocomplete="off" placeholder="정답">
+    <div class="panel-err" id="gateErr"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" id="gateCancel" type="button">취소</button>
+      <button class="btn-ok" id="gateOk" type="button">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PARENT PANEL ================= -->
+<div class="modal" id="parentPanel">
+  <div class="modal-card">
+    <div class="pp-head">
+      <h3>보호자 설정</h3>
+      <span class="badge-p">PARENT</span>
+      <button class="close" id="ppClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="pp-body">
+      <div class="pp-section">
+        <h4>📅 오늘 시청 현황</h4>
+        <p class="sub">날짜가 바뀌면 자동으로 처음부터 다시 셉니다.</p>
+        <div class="stat-row">
+          <div class="stat-big"><span id="ppWatched">0</span><small> / <span id="ppLimit">3</span>편</small></div>
+          <button class="btn-mini warn" id="ppResetToday" type="button">오늘 기록 초기화</button>
+        </div>
+      </div>
+      <div class="pp-section">
+        <h4>🎚️ 단계별 보이기 <span class="sub" style="margin:0" id="stCount"></span></h4>
+        <p class="sub">끈 단계는 첫 화면 탭에서 사라져요. 체크 기록은 지워지지 않고, 다시 켜면 그대로 돌아와요.</p>
+        <div class="series-toggle" id="stageToggleList"></div>
+      </div>
+      <div class="pp-section">
+        <h4>🎚️ 하루에 볼 수 있는 편수</h4>
+        <p class="sub">1편부터 10편까지 정할 수 있어요. 지금 정한 편수는 오늘 바로 적용됩니다.</p>
+        <div class="stat-row">
+          <div class="stepper">
+            <button id="limitMinus" type="button" aria-label="줄이기">−</button>
+            <div class="val" id="limitVal">3</div>
+            <button id="limitPlus" type="button" aria-label="늘리기">+</button>
+          </div>
+          <span class="sub" style="margin:0">편 / 하루</span>
+        </div>
+      </div>
+      <div class="pp-section" style="display:flex;align-items:center;gap:10px">
+        <div style="flex:1;min-width:0">
+          <h4 style="margin-bottom:2px">🔁 다음 편 자동 재생</h4>
+          <p class="sub" style="margin:0">한 책이 끝나면 같은 단계의 다음 책으로 저절로 넘어가요.</p>
+        </div>
+        <button class="switch" id="panelAutoSwitch" type="button" role="switch" aria-checked="true" aria-label="다음 편 자동 재생"><i></i></button>
+      </div>
+      <div class="pp-section">
+        <h4>📚 단계별 정주행 진도</h4>
+        <p class="sub" id="engProg" style="margin-bottom:10px"></p>
+        <button class="btn-mini warn" id="ppResetProg" type="button">체크 기록 초기화</button>
+      </div>
+      <div class="pp-foot">우리 집에서 쓰려고 만든 영어책 서랍 · 서버 없이 이 브라우저에만 저장돼요.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= LAST 1 · END · DONE ================= -->
+<div class="modal" id="lastModal">
+  <div class="modal-card cute">
+    <span class="cute-emoji">⏰</span>
+    <h3>이제 마지막 1편이에요!</h3>
+    <p class="desc">이 책이 끝나면 오늘의 영어책 서랍이 닫혀요 📚<br>다 보고 나면 내일 또 만나요.</p>
+    <div class="modal-actions">
+      <button class="btn-ok" id="lastGo" type="button">마지막 편 볼래요 ▶</button>
+      <button class="btn-cancel" id="lastLater" type="button">조금 있다가 볼래요</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="endModal">
+  <div class="modal-card cute">
+    <span class="cute-emoji">🌙</span>
+    <h3>오늘의 영어책 서랍은 여기까지!</h3>
+    <p class="desc" id="endSub">내일 또 만나요 📚</p>
+    <div class="modal-actions">
+      <button class="btn-ok" id="endOk" type="button">내일 또 만날래요</button>
+      <button class="btn-cancel" id="endParent" type="button">🔒 보호자 · 오늘 1편 더 보기</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="doneModal">
+  <div class="modal-card cute">
+    <span class="cute-emoji">🎉</span>
+    <h3 id="doneTitle">이 책 다 봤어요!</h3>
+    <p class="desc" id="doneSub"></p>
+    <div class="modal-actions">
+      <button class="btn-ok" id="doneNext" type="button">▶ 다음 책 보기</button>
+      <button class="btn-cancel" id="doneList" type="button">목록으로</button>
+    </div>
+  </div>
+</div>
+
+<div class="lp-ring" id="lpRing"><span>보호자 설정 여는 중…</span><div class="bar"><i id="lpBar"></i></div></div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const BOOKS = [{"id": "ort1-who-is-it", "s": 1, "en": "Who Is It?", "ko": "누구지?", "tags": ["첫 단어", "가족"], "v": "Hp4mKHAsQuA", "ch": "WISDOM SMKA", "len": "1:11"}, {"id": "ort1-six-in-a-bed", "s": 1, "en": "Six in a Bed", "ko": "침대에 여섯 명", "tags": ["숫자", "반복"], "v": "zrmOFjZXpBc", "ch": "Kids World🌎", "len": "0:55"}, {"id": "ort1-the-pancake", "s": 1, "en": "The Pancake", "ko": "팬케이크", "tags": ["요리", "반복"], "v": "vRxezRp1skk", "ch": "★Story time with Hajira", "len": "0:49"}, {"id": "ort1-a-good-trick", "s": 1, "en": "A Good Trick", "ko": "멋진 묘기", "tags": ["짧은 문장"], "v": "iluIOlyAyt0", "ch": "Jenny Li", "len": "0:24"}, {"id": "ort1-floppy-floppy", "s": 1, "en": "Floppy Floppy", "ko": "플로피, 플로피", "tags": ["강아지", "의성어"], "v": "-T9Xy8XeqK8", "ch": "瓜瓜baby", "len": "0:28"}, {"id": "ort1-go-away-floppy", "s": 1, "en": "Go Away, Floppy", "ko": "저리 가, 플로피", "tags": ["강아지", "반복"], "v": "IEn6zD0re_U", "ch": "Library At Home", "len": "0:43"}, {"id": "ort2-the-toys-party", "s": 2, "en": "The Toy's Party", "ko": "장난감 파티", "tags": ["장난감", "이야기"], "v": "FFgz18ODmrk", "ch": "Arsal Reading Club", "len": "1:08"}, {"id": "ort2-the-hole-in-the-sand", "s": 2, "en": "The Hole in the Sand", "ko": "모래 구멍", "tags": ["바닷가", "이야기"], "v": "oc4wx6mD4ME", "ch": "Library At Home", "len": "1:46"}, {"id": "ort2-floppy-the-hero", "s": 2, "en": "Floppy the Hero", "ko": "영웅 플로피", "tags": ["강아지", "이야기"], "v": "XaFmIF5shEU", "ch": "Library At Home", "len": "1:40"}, {"id": "ort2-the-wobbly-tooth", "s": 2, "en": "The Wobbly Tooth", "ko": "흔들리는 이", "tags": ["생활", "이야기"], "v": "JhC9y1S7nJo", "ch": "Library At Home", "len": "1:42"}, {"id": "ort2-the-foggy-day", "s": 2, "en": "The Foggy Day", "ko": "안개 낀 날", "tags": ["날씨", "이야기"], "v": "DBTfrU3-cJM", "ch": "Library At Home", "len": "1:37"}, {"id": "ort3-the-rope-swing", "s": 3, "en": "The Rope Swing", "ko": "밧줄 그네", "tags": ["놀이", "이야기"], "v": "D8dfPRkHfB0", "ch": "Library At Home", "len": "1:46"}, {"id": "ort3-nobody-wanted-to-play", "s": 3, "en": "Nobody Wanted to Play", "ko": "아무도 놀아주지 않았어", "tags": ["친구", "이야기"], "v": "4aZB_WUjXMA", "ch": "Arsal Reading Club", "len": "4:28"}, {"id": "ort3-a-cat-in-the-tree", "s": 3, "en": "A Cat in the Tree", "ko": "나무 위의 고양이", "tags": ["동물", "이야기"], "v": "kyRcFE8vX2I", "ch": "Library At Home", "len": "1:45"}, {"id": "ort3-the-duck-race", "s": 3, "en": "The Duck Race", "ko": "오리 경주", "tags": ["동물", "이야기"], "v": "iIuEJz2P2Xo", "ch": "Library At Home", "len": "1:46"}, {"id": "ort3-the-egg-hunt", "s": 3, "en": "The Egg Hunt", "ko": "달걀 찾기", "tags": ["놀이", "이야기"], "v": "zP2JQT3k1Zw", "ch": "MKI Kids vids", "len": "3:58"}, {"id": "ort3-on-the-sand", "s": 3, "en": "On the Sand", "ko": "모래 위에서", "tags": ["바닷가", "이야기"], "v": "DbZItnbkubQ", "ch": "Library At Home", "len": "1:39"}, {"id": "ort4-the-storm", "s": 4, "en": "The Storm", "ko": "폭풍", "tags": ["날씨", "이야기"], "v": "tPnjWbxYKW4", "ch": "MKI Kids vids", "len": "3:12"}, {"id": "ort4-the-secret-room", "s": 4, "en": "The Secret Room", "ko": "비밀의 방", "tags": ["모험", "이야기"], "v": "xoDZEeXpu8s", "ch": "MKI Kids vids", "len": "3:02"}, {"id": "ort4-wet-paint", "s": 4, "en": "Wet Paint", "ko": "젖은 페인트", "tags": ["생활", "이야기"], "v": "yvOaaZeYdec", "ch": "Harper Sharing", "len": "2:30"}, {"id": "ort4-the-wedding", "s": 4, "en": "The Wedding", "ko": "결혼식", "tags": ["가족", "이야기"], "v": "IN_JsP0flAU", "ch": "★Story time with Hajira", "len": "3:30"}, {"id": "ort4-come-in", "s": 4, "en": "Come In!", "ko": "들어와!", "tags": ["반복", "이야기"], "v": "5YY8-YRUtW0", "ch": "MKI Kids vids", "len": "1:34"}, {"id": "ort4-the-play", "s": 4, "en": "The Play", "ko": "연극", "tags": ["학교", "이야기"], "v": "54q4kqAMfWs", "ch": "MKI Kids vids", "len": "4:37"}, {"id": "ort5-the-magic-key", "s": 5, "en": "The Magic Key", "ko": "마법의 열쇠", "tags": ["모험", "시리즈 시작"], "v": "NjCme93FfNg", "ch": "MKI Kids vids", "len": "4:29"}, {"id": "ort5-pirate-adventure", "s": 5, "en": "Pirate Adventure", "ko": "해적 모험", "tags": ["모험", "해적"], "v": "HH_njNRZtZU", "ch": "Arsal Reading Club", "len": "4:23"}, {"id": "ort5-the-dragon-tree", "s": 5, "en": "The Dragon Tree", "ko": "드래곤 나무", "tags": ["모험", "판타지"], "v": "zGH-W-PkRQ0", "ch": "MKI Kids vids", "len": "5:28"}, {"id": "ort5-gran", "s": 5, "en": "Gran", "ko": "할머니", "tags": ["가족", "모험"], "v": "MZ_yqZvkWRA", "ch": "Arsal Reading Club", "len": "3:32"}, {"id": "ort5-castle-adventure", "s": 5, "en": "Castle Adventure", "ko": "성 모험", "tags": ["모험", "중세"], "v": "UoHaAbrR-W8", "ch": "Be a light for all", "len": "2:40"}, {"id": "ort5-village-in-the-snow", "s": 5, "en": "Village in the Snow", "ko": "눈 내리는 마을", "tags": ["모험", "겨울"], "v": "kntjBy4Rx04", "ch": "MKI Kids vids", "len": "5:46"}, {"id": "ort6-in-the-garden", "s": 6, "en": "In the Garden", "ko": "정원에서", "tags": ["모험", "자연"], "v": "tidF-_ia2jg", "ch": "Arsal Reading Club", "len": "5:48"}, {"id": "ort6-kipper-and-the-giant", "s": 6, "en": "Kipper and the Giant", "ko": "키퍼와 거인", "tags": ["모험", "판타지"], "v": "383-bwieH-Y", "ch": "MKI Kids vids", "len": "4:36"}, {"id": "ort6-the-outing", "s": 6, "en": "The Outing", "ko": "나들이", "tags": ["가족", "이야기"], "v": "7D16OchG0Vw", "ch": "★Story time with Hajira", "len": "6:22"}, {"id": "ort6-robin-hood", "s": 6, "en": "Robin Hood", "ko": "로빈 후드", "tags": ["모험", "영웅"], "v": "jeB3cPxkCyo", "ch": "MKI Kids vids", "len": "7:07"}, {"id": "ort6-the-treasure-chest", "s": 6, "en": "The Treasure Chest", "ko": "보물 상자", "tags": ["모험", "보물"], "v": "Pgz028-Accs", "ch": "Ms Regina", "len": "7:17"}, {"id": "ort6-land-of-the-dinosaurs", "s": 6, "en": "Land of the Dinosaurs", "ko": "공룡의 땅", "tags": ["모험", "공룡"], "v": "_loxFq5nw8w", "ch": "Arsal Reading Club", "len": "6:12"}, {"id": "ort7-red-planet", "s": 7, "en": "Red Planet", "ko": "붉은 행성", "tags": ["모험", "우주"], "v": "dFwQq_D9u-A", "ch": "MKI Kids vids", "len": "8:50"}, {"id": "ort7-lost-in-the-jungle", "s": 7, "en": "Lost in the Jungle", "ko": "정글에서 길을 잃다", "tags": ["모험", "정글"], "v": "SuTS6ONEXsE", "ch": "Fun Reading", "len": "6:02"}, {"id": "ort7-the-broken-roof", "s": 7, "en": "The Broken Roof", "ko": "부서진 지붕", "tags": ["모험", "과거"], "v": "HXarih6TQzc", "ch": "MKI Kids vids", "len": "9:09"}, {"id": "ort7-the-hunt-for-gold", "s": 7, "en": "The Hunt for Gold", "ko": "금을 찾아서", "tags": ["모험", "서부"], "v": "k4cmyhyeP1s", "ch": "Henry Show", "len": "5:42"}, {"id": "ort7-submarine-adventure", "s": 7, "en": "Submarine Adventure", "ko": "잠수함 모험", "tags": ["모험", "바다"], "v": "q2-F8r6w4fA", "ch": "Fun Reading", "len": "6:23"}, {"id": "ort7-the-motorway", "s": 7, "en": "The Motorway", "ko": "고속도로", "tags": ["모험", "환경"], "v": "JQRCji0iDu8", "ch": "PlotQuester", "len": "10:17"}, {"id": "ort8-the-rainbow-machine", "s": 8, "en": "The Rainbow Machine", "ko": "무지개 기계", "tags": ["모험", "판타지"], "v": "0UpDu4Zq19M", "ch": "Fun Reading", "len": "7:33"}, {"id": "ort8-the-flying-carpet", "s": 8, "en": "The Flying Carpet", "ko": "날아가는 양탄자", "tags": ["모험", "판타지"], "v": "bhvoTBKNBdQ", "ch": "PlotQuester", "len": "9:54"}, {"id": "ort8-viking-adventure", "s": 8, "en": "Viking Adventure", "ko": "바이킹 모험", "tags": ["모험", "역사"], "v": "Y6YAjPYEfks", "ch": "러브다람 🍀🫶", "len": "8:34"}, {"id": "ort8-pocket-money", "s": 8, "en": "Pocket Money", "ko": "용돈", "tags": ["생활", "이야기"], "v": "Y0HbBp-rfGw", "ch": "Fun Reading", "len": "9:36"}, {"id": "ort8-the-evil-genie", "s": 8, "en": "The Evil Genie", "ko": "나쁜 지니", "tags": ["모험", "판타지"], "v": "f_KBFIPVJbM", "ch": "Henry Show", "len": "7:47"}, {"id": "ort8-save-floppy", "s": 8, "en": "Save Floppy!", "ko": "플로피를 구해라!", "tags": ["모험", "강아지"], "v": "YXMzOAOZY74", "ch": "Henry Show", "len": "8:26"}, {"id": "ort9-green-island", "s": 9, "en": "Green Island", "ko": "초록 섬", "tags": ["모험", "환경"], "v": "6XSUm6Zea6o", "ch": "BookBuddies", "len": "10:41"}, {"id": "ort9-storm-castle", "s": 9, "en": "Storm Castle", "ko": "폭풍의 성", "tags": ["모험", "판타지"], "v": "3Zg9OTzH13k", "ch": "Fun Reading", "len": "8:51"}, {"id": "ort9-superdog", "s": 9, "en": "Superdog", "ko": "슈퍼독", "tags": ["모험", "영웅"], "v": "oU6Fe0_0mFg", "ch": "Fun Reading", "len": "11:12"}, {"id": "ort9-the-litter-queen", "s": 9, "en": "The Litter Queen", "ko": "쓰레기 여왕", "tags": ["모험", "환경"], "v": "Xl96kM1amKA", "ch": "Fun Reading", "len": "10:14"}, {"id": "ort9-survival-adventure", "s": 9, "en": "Survival Adventure", "ko": "생존 모험", "tags": ["모험", "자연"], "v": "fJJv2YaXpaY", "ch": "Fun Reading", "len": "9:38"}, {"id": "ort9-dutch-adventure", "s": 9, "en": "Dutch Adventure", "ko": "네덜란드 모험", "tags": ["모험", "역사"], "v": "WAsuyqqXfG0", "ch": "Fun Reading", "len": "9:22"}, {"id": "bonus-brown-bear", "s": 0, "en": "Brown Bear, Brown Bear, What Do You See?", "ko": "갈색 곰아, 갈색 곰아, 무엇을 보고 있니?", "tags": ["노부영", "반복문구", "동물"], "v": "f13aaTam3Lg", "ch": "MovingStories", "len": "2:13"}, {"id": "bonus-hungry-caterpillar", "s": 0, "en": "The Very Hungry Caterpillar", "ko": "배고픈 애벌레", "tags": ["노부영", "요일", "숫자"], "v": "B2HSYOq_m5Y", "ch": "StoryGaze Kids", "len": "6:35"}, {"id": "bonus-chicka-chicka", "s": 0, "en": "Chicka Chicka Boom Boom", "ko": "칙카 칙카 붐 붐", "tags": ["노부영", "알파벳", "율동"], "v": "lItqfN-M5No", "ch": "StoryPop Animated Book", "len": "2:10"}, {"id": "bonus-bear-hunt", "s": 0, "en": "We're Going on a Bear Hunt", "ko": "곰 사냥을 떠나요", "tags": ["노부영", "의성어", "율동"], "v": "jw71Al-gxek", "ch": "Storytime For Kids", "len": "5:19"}, {"id": "bonus-dear-zoo", "s": 0, "en": "Dear Zoo", "ko": "동물원에 보낸 편지", "tags": ["노부영", "동물", "반복"], "v": "ZqGYWRHOV6E", "ch": "World Book Day", "len": "2:25"}, {"id": "bonus-green-monster", "s": 0, "en": "Go Away, Big Green Monster!", "ko": "저리 가, 커다란 초록 괴물!", "tags": ["노부영", "얼굴", "반복"], "v": "9FLl3bM8VLA", "ch": "Bri Reads", "len": "3:35"}, {"id": "bonus-five-monkeys", "s": 0, "en": "Five Little Monkeys Jumping on the Bed", "ko": "침대에서 뛰는 원숭이 다섯 마리", "tags": ["노부영", "율동노래", "숫자"], "v": "ZhODBFQ2-bQ", "ch": "Super Simple Songs - Kids Songs", "len": "2:10"}, {"id": "bonus-wheels-bus", "s": 0, "en": "The Wheels on the Bus", "ko": "버스 바퀴가 둥글둥글", "tags": ["노부영", "율동노래"], "v": "e_04ZrNroTo", "ch": "Cocomelon - Nursery Rhymes", "len": "3:49"}, {"id": "bonus-pete-cat", "s": 0, "en": "Pete the Cat: I Love My White Shoes", "ko": "흰 신발을 사랑해", "tags": ["노부영", "색깔", "노래"], "v": "-GSnmRZlgc4", "ch": "LolliPop Animated Book", "len": "3:57"}, {"id": "bonus-wheres-spot", "s": 0, "en": "Where's Spot?", "ko": "스팟은 어디 있지?", "tags": ["노부영", "동물", "반복"], "v": "SsQ-UrKrIq8", "ch": "Super Storytime ", "len": "2:41"}, {"id": "bonus-phonics-song", "s": 0, "en": "Phonics Song (A is for Apple)", "ko": "파닉스 알파벳 송", "tags": ["파닉스", "알파벳", "율동노래"], "v": "hq3yfQnllfQ", "ch": "ChuChu TV Nursery Rhymes & Kids Songs", "len": "4:06"}, {"id": "bonus-jolly-a", "s": 0, "en": "Jolly Phonics: Letter Sound a", "ko": "조리 파닉스 첫소리 a", "tags": ["파닉스", "첫소리"], "v": "XS5ox-TVDOI", "ch": "Montessori Sprouts", "len": "1:26"}];
-
 const STAGES = {
   1:{name:"1단계", label:"첫 단어", title:"Stage 1 · 첫 단어", desc:"그림만 봐도 뜻이 통하는 단어·짧은 문장. 처음 시작하기 좋아요."},
   2:{name:"2단계", label:"짧은 문장", title:"Stage 2 · 짧은 문장", desc:"한 줄 문장이 붙기 시작해요. 아이가 아는 단어를 짚어 주세요."},
@@ -585,8 +920,47 @@ const ORDER = [1,2,3,4,5,6,7,8,9,0];
 const KEY_CHK = "eunheebook.v1.chk.";
 const KEY_LAST = "eunheebook.v1.last";
 const KEY_TAB = "eunheebook.v1.tab";
+const KEY_STATE = "eunheebook.v2.state";
+const DEFAULT_LIMIT = 3;
 
 const $ = s => document.querySelector(s);
+
+/* ---------- 오늘 시청 상태 (영상서랍과 같은 규칙) ---------- */
+function todayStr(){
+  const d = new Date();
+  const p = n => String(n).padStart(2, "0");
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+}
+function loadState(){
+  let st = null;
+  try { st = JSON.parse(localStorage.getItem(KEY_STATE)); } catch (e) { st = null; }
+  if (!st || typeof st !== "object") st = {};
+  st.limit = Math.min(10, Math.max(1, parseInt(st.limit, 10) || DEFAULT_LIMIT));
+  st.watched = Math.max(0, parseInt(st.watched, 10) || 0);
+  st.bonus = Math.max(0, Math.min(5, parseInt(st.bonus, 10) || 0));
+  st.stageOff = Array.isArray(st.stageOff) ? st.stageOff.map(Number).filter(s => ORDER.includes(s)) : [];
+  st.autoNext = st.autoNext !== false;
+  if (st.date !== todayStr()) { st.date = todayStr(); st.watched = 0; st.bonus = 0; }
+  return st;
+}
+let state = loadState();
+function save(){ try { localStorage.setItem(KEY_STATE, JSON.stringify(state)); } catch (e) {} }
+function rollover(){
+  if (state.date !== todayStr()) { state.date = todayStr(); state.watched = 0; state.bonus = 0; save(); return true; }
+  return false;
+}
+const dayLimit = () => state.limit + (state.bonus || 0);
+const remaining = () => Math.max(0, dayLimit() - state.watched);
+const stageOn = s => !state.stageOff.includes(Number(s));
+const visibleStages = () => ORDER.filter(s => BOOKS.some(b => b.s === s) && stageOn(s));
+const playList = s => BOOKS.filter(b => b.s === Number(s) && stageOn(b.s));
+function nextInStage(b){
+  if (!b) return null;
+  const list = playList(b.s);
+  const i = list.findIndex(x => x.id === b.id);
+  return (i >= 0 && i < list.length - 1) ? list[i + 1] : null;
+}
+
 let curStage = Number(sessionStorage.getItem(KEY_TAB));
 if (sessionStorage.getItem(KEY_TAB) === null || !ORDER.includes(curStage)) curStage = 1;
 let query = "";
@@ -594,10 +968,40 @@ let query = "";
 const isDone = id => localStorage.getItem(KEY_CHK + id) === "1";
 const setDone = (id, v) => v ? localStorage.setItem(KEY_CHK + id, "1") : localStorage.removeItem(KEY_CHK + id);
 const ytUrl = id => "https://www.youtube.com/watch?v=" + id;
+const ytWatchUrl = id => "https://www.youtube.com/watch?v=" + encodeURIComponent(id || "");
 const thumbUrl = id => "https://i.ytimg.com/vi/" + id + "/mqdefault.jpg";
 
 function totalDone(){ return BOOKS.filter(b => isDone(b.id)).length; }
-function stageDone(s){ return BOOKS.filter(b => b.s === s && isDone(b.id)).length; }
+function stageDone(s){ return BOOKS.filter(b => b.s === Number(s) && isDone(b.id)).length; }
+
+/* ---------- 오늘 남은 편수 표시 ---------- */
+function dotsHTML(n, total){
+  let h = "";
+  for (let i = 0; i < total; i++) h += '<span class="dot' + (i < n ? " on" : "") + '"></span>';
+  return h;
+}
+function updateQuotaUI(){
+  const total = dayLimit(), left = remaining();
+  const tl = $("#topLeft"); if (tl) tl.textContent = left;
+  const dp = $("#dayPill"); if (dp){ dp.classList.toggle("zero", left <= 0); dp.title = "오늘 " + total + "편 중 " + left + "편 남음"; }
+  const qb = $("#quotaBanner");
+  if (qb){
+    qb.classList.toggle("warn", left === 2);
+    qb.classList.toggle("hot", left === 1);
+    qb.classList.toggle("done", left <= 0);
+  }
+  const qd = $("#quotaDots"); if (qd) qd.innerHTML = dotsHTML(state.watched, total);
+  const qt = $("#quotaText");
+  if (qt){
+    qt.textContent = left <= 0 ? "🌙 오늘 볼 책은 다 봤어요. 내일 또 만나요!"
+      : left === 1 ? "⏰ 이제 마지막 1편만 남았어요! 이 책이 끝나면 오늘의 서랍이 닫혀요."
+      : left === 2 ? "오늘 딱 2편 남았어요! 다 보면 서랍이 닫히니 마음의 준비를 해요."
+      : "오늘 " + total + "편 중 " + left + "편 남았어요 · 누르면 바로 재생돼요";
+  }
+  const ql = $("#quotaLeft"); if (ql) ql.textContent = left;
+  const sv = $("#stageView"); if (sv) sv.classList.toggle("dim", left <= 0);
+  const pt = $("#pToday"); if (pt && playerOpen) pt.textContent = state.watched + "/" + dayLimit();
+}
 
 function updateTop(){
   $("#topCount").textContent = totalDone();
@@ -608,11 +1012,23 @@ function updateTop(){
   });
 }
 
+function renderTabs(){
+  const stages = visibleStages();
+  if (!stages.includes(curStage) && stages.length) curStage = stages[0];
+  $("#tabs").innerHTML = stages.map(s =>
+    `<button class="tab" role="tab" data-s="${s}" aria-label="${STAGES[s].name}">
+       <span class="tstage">${s === 0 ? "보너스" : "STAGE " + s}</span>
+       <span class="tname">${STAGES[s].name}</span>
+       <i class="tdot"></i>
+     </button>`).join("");
+  updateTop();
+}
+
 function cardHTML(b){
   const done = isDone(b.id);
   const tags = (b.tags || []).map((t, i) => `<span class="tag t${i % 4 === 3 ? 3 : i % 3}">${t}</span>`).join("");
   return `<article class="book ${done ? "done" : ""}" data-id="${b.id}">
-    <a class="tap" href="${ytUrl(b.v)}" target="_blank" rel="noopener" aria-label="${b.en} 유튜브로 보기">
+    <button class="tap" type="button" aria-label="${b.en} 재생">
       <div class="thumb">
         <img src="${thumbUrl(b.v)}" alt="" loading="lazy" width="164" height="124">
         <span class="dur">${b.len}</span>
@@ -622,7 +1038,7 @@ function cardHTML(b){
         <span class="ko">${b.ko}</span>
         <div class="tags">${tags}</div>
       </div>
-    </a>
+    </button>
     <button class="chk" role="checkbox" aria-checked="${done}" aria-label="${b.en} 다 봤어요" data-id="${b.id}">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
     </button>
@@ -631,10 +1047,12 @@ function cardHTML(b){
 
 function render(){
   const view = $("#stageView");
+  rollover();
   updateTop();
+  updateQuotaUI();
   if (query){
     const q = query.toLowerCase();
-    const hits = BOOKS.filter(b => (b.en + " " + b.ko).toLowerCase().includes(q));
+    const hits = BOOKS.filter(b => stageOn(b.s) && (b.en + " " + b.ko + " " + (b.tags || []).join(" ")).toLowerCase().includes(q));
     view.innerHTML = `<div class="drawer"><div class="handle"></div><div class="dtext">
         <h2>"${query}" 검색 결과 ${hits.length}권</h2>
         <p>제목(영어·한글)로 찾았어요</p></div></div>
@@ -642,12 +1060,19 @@ function render(){
       ${hits.length ? "" : '<div class="empty">찾는 책이 없어요.<br>다른 단어로 찾아보세요.</div>'}`;
     return;
   }
+  if (!visibleStages().length){
+    view.innerHTML = `<div class="empty" style="padding:40px 10px">지금은 보이도록 켜 둔 단계가 없어요.<br>오른쪽 위 <b>🔒 보호자</b>를 3초 길게 눌러 설정에서 단계를 켜 주세요.</div>`;
+    return;
+  }
+  if (!stageOn(curStage)) curStage = visibleStages()[0];
   const st = STAGES[curStage];
-  const list = BOOKS.filter(b => b.s === curStage);
+  const list = playList(curStage);
   const d = stageDone(curStage), n = list.length;
   const pct = n ? Math.round(d / n * 100) : 0;
   const idx = ORDER.indexOf(curStage);
-  const prev = ORDER[idx - 1], next = ORDER[idx + 1];
+  let prev = ORDER[idx - 1], next = ORDER[idx + 1];
+  if (prev !== undefined && !stageOn(prev)) prev = undefined;
+  if (next !== undefined && !stageOn(next)) next = undefined;
   view.innerHTML = `
     <div class="drawer">
       <div class="handle"></div>
@@ -659,29 +1084,29 @@ function render(){
     </div>
     <div class="list">${list.map(cardHTML).join("")}</div>
     <div class="stage-nav">
-      ${prev !== undefined ? `<button data-go="${prev}">← ${STAGES[prev].name}</button>` : "<button disabled>← 처음</button>"}
-      ${next !== undefined ? `<button class="primary" data-go="${next}">${STAGES[next].name} →</button>` : `<button class="primary" data-top="1">맨 위로 ↑</button>`}
+      ${prev !== undefined ? `<button data-go="${prev}" type="button">← ${STAGES[prev].name}</button>` : "<button type=\"button\" disabled>← 처음</button>"}
+      ${next !== undefined ? `<button class="primary" data-go="${next}" type="button">${STAGES[next].name} →</button>` : `<button class="primary" data-top="1" type="button">맨 위로 ↑</button>`}
     </div>`;
 }
 
 function toast(msg){
   const t = $("#toast");
   t.textContent = msg; t.classList.add("on");
-  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 1500);
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 1800);
 }
 
 function refreshProgress(){
   updateTop();
   const view = $("#stageView");
   if (query) return;
-  const d = stageDone(curStage), n = BOOKS.filter(b => b.s === curStage).length;
+  const d = stageDone(curStage), n = playList(curStage).length;
   const bar = view.querySelector(".bar > i"), pc = view.querySelector(".pcount");
   if (bar) bar.style.width = (n ? Math.round(d / n * 100) : 0) + "%";
   if (pc) pc.innerHTML = `<b>${d}</b>/${n}권 봤어요`;
 }
 
 function setContinue(b){
-  localStorage.setItem(KEY_LAST, JSON.stringify({ id: b.id, ts: Date.now() }));
+  try { localStorage.setItem(KEY_LAST, JSON.stringify({ id: b.id, ts: Date.now() })); } catch (e) {}
   showContinue(b);
 }
 
@@ -690,19 +1115,514 @@ function showContinue(b){
   if (!b) { box.classList.add("hidden"); return; }
   $("#contThumb").src = thumbUrl(b.v);
   $("#contTitle").textContent = b.en;
-  $("#contMeta").textContent = STAGES[b.s].title.replace(" · ", " · ") + " · " + b.ko;
+  $("#contMeta").textContent = STAGES[b.s].title + " · " + b.ko;
   box.classList.remove("hidden");
+  box.dataset.id = b.id;
   box.dataset.v = b.v;
 }
 
-// events
-$("#tabs").innerHTML = ORDER.map(s =>
-  `<button class="tab" role="tab" data-s="${s}" aria-label="${STAGES[s].name}">
-     <span class="tstage">${s === 0 ? "보너스" : "STAGE " + s}</span>
-     <span class="tname">${STAGES[s].name}</span>
-     <i class="tdot"></i>
-   </button>`).join("");
+/* ---------- 유튜브 플레이어 (영상서랍과 동일한 보호막·폴백) ---------- */
+let player = null, current = null, tick = null, counted = false, ytLoading = null;
+let playStarted = false, watchStart = 0, hintShown = false, autoRetried = false, showingError = false;
+let playerOpen = false, pendingBookId = null, skipLastWarn = false;
 
+function loadYT(){
+  if (window.YT && window.YT.Player) return Promise.resolve();
+  if (ytLoading) return ytLoading;
+  ytLoading = new Promise((resolve, reject) => {
+    let done = false;
+    const finish = ok => { if (done) return; done = true; ok ? resolve() : reject(new Error("api load failed")); };
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function(){ try { if (prev) prev(); } catch (e) {} finish(true); };
+    const s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    s.onerror = () => finish(false);
+    document.head.appendChild(s);
+    setTimeout(() => { finish(!!(window.YT && window.YT.Player)); }, 9000);
+  }).catch(err => { ytLoading = null; throw err; });
+  return ytLoading;
+}
+function destroyPlayer(){
+  if (tick){ clearInterval(tick); tick = null; }
+  try { if (player && player.destroy) player.destroy(); } catch (e) {}
+  player = null;
+  const m = $("#ytmount");
+  if (m) m.innerHTML = "";
+}
+function showPlayerScreen(){
+  playerOpen = true;
+  $("#playerScreen").classList.add("on");
+  $("#playerScreen").setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  window.scrollTo(0, 0);
+}
+function hidePlayerScreen(){
+  playerOpen = false;
+  $("#playerScreen").classList.remove("on");
+  $("#playerScreen").setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+function cleanupPlayer(){
+  save();
+  destroyPlayer();
+  clearErrorBox();
+  hideTapHint();
+  const ps = $("#playerShell"); if (ps) ps.classList.remove("ad");
+  const sh = $("#pauseShield"); if (sh) sh.classList.remove("show");
+}
+
+function openBook(id, opts){
+  opts = opts || {};
+  rollover();
+  const b = BOOKS.find(x => x.id === id);
+  if (!b) return;
+  if (!stageOn(b.s)) return;
+  if (remaining() <= 0){ pendingBookId = id; showEndModal(); return; }
+  if (remaining() === 1 && !skipLastWarn && !opts.auto){ pendingBookId = id; showLastModal(); return; }
+  skipLastWarn = false;
+  current = b; counted = false; showingError = false; autoRetried = false;
+  setContinue(b);
+  const list = playList(b.s);
+  const idx = list.findIndex(x => x.id === b.id);
+  const nx = nextInStage(b);
+  $("#pTitle").textContent = b.en;
+  $("#pSeries").textContent = STAGES[b.s].title + " · " + (b.ch || "");
+  $("#pOrder").innerHTML = `<b>${STAGES[b.s].name}</b> · ${idx + 1} / ${list.length}번째`;
+  $("#pNextTitle").textContent = nx ? "다음: " + nx.en : "이 단계의 마지막 책이에요";
+  $("#pNext").disabled = !nx;
+  $("#lastBanner").classList.toggle("show", remaining() === 1);
+  renderAutoBtn();
+  renderPanelAuto();
+  updateQuotaUI();
+  $("#pauseShield").classList.remove("show");
+  showPlayerScreen();
+  startPlayer(b.v);
+}
+
+function startPlayer(videoId, opts){
+  opts = opts || {};
+  destroyPlayer();
+  clearErrorBox();
+  hideTapHint();
+  const mount = $("#ytmount");
+  mount.innerHTML = "";
+  const inner = document.createElement("div");
+  inner.id = "ytplayer";
+  inner.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+  inner.setAttribute("title", "YouTube 영상");
+  mount.appendChild(inner);
+  playStarted = false; hintShown = false; watchStart = Date.now();
+  const host = opts.nocookie ? "https://www.youtube-nocookie.com" : "https://www.youtube.com";
+
+  loadYT().then(() => {
+    if (!(window.YT && window.YT.Player)) throw new Error("YT unavailable");
+    const originParam = location.protocol.startsWith("http") ? { origin: location.origin } : {};
+    player = new YT.Player("ytplayer", {
+      videoId: videoId,
+      host: host,
+      playerVars: Object.assign({
+        enablejsapi: 1,
+        rel: 0,
+        modestbranding: 1,
+        playsinline: 1,
+        iv_load_policy: 3,
+        disablekb: 1,
+        fs: 1,
+        cc_load_policy: 0,
+        autoplay: 1,
+        widget_referrer: location.href
+      }, originParam),
+      events: {
+        onReady: e => { try { e.target.playVideo(); } catch (err) {} },
+        onStateChange: onPlayerState,
+        onError: onPlayerError
+      }
+    });
+    const ifr = mount.querySelector("iframe");
+    if (ifr){
+      try {
+        ifr.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+        ifr.setAttribute("allowfullscreen", "");
+        ifr.setAttribute("title", "YouTube 영상");
+      } catch (e) {}
+    }
+    if (tick) clearInterval(tick);
+    tick = setInterval(onTick, 700);
+  }).catch(() => showPlayerError("영상 도구를 불러오지 못했어요.", "인터넷 연결을 확인하거나 유튜브에서 바로 열어 보세요.", { yt: true }));
+}
+
+function showTapHint(){ const h = $("#tapHint"); if (h) h.classList.add("show"); }
+function hideTapHint(){ const h = $("#tapHint"); if (h) h.classList.remove("show"); }
+
+function onTick(){
+  if (!player || !player.getCurrentTime || !playerOpen) return;
+  let t = 0, d = 0, st = -1;
+  try { t = player.getCurrentTime() || 0; d = player.getDuration() || 0; st = player.getPlayerState(); } catch (e) { return; }
+  if (showingError) return;
+  const now = Date.now();
+  if (st === 1 || t > 0.5){ playStarted = true; hideTapHint(); }
+  const adNow = (st === -1 && t > 0.5); /* 광고 재생 중에는 유튜브 플레이어가 상태 -1로 보인다 */
+  $("#playerShell").classList.toggle("ad", adNow);
+  if (!playStarted){
+    if (document.hidden) watchStart = now;
+    const since = now - watchStart;
+    if ((st === -1 || st === 5 || st === 0) && since > 5000 && !hintShown){ hintShown = true; showTapHint(); }
+    if (since > (st === 3 ? 25000 : 15000)){
+      showPlayerError("영상이 재생되지 않아요.", "이 브라우저에서 유튜브 재생이 막혔을 수 있어요. 유튜브에서 바로 열어 볼까요?", { yt: true });
+      return;
+    }
+  }
+  if (st === 2){
+    $("#pauseNote").innerHTML = "<b>잠깐 쉬는 중이에요</b>이어서 볼까요?";
+    $("#pauseShield").classList.add("show");
+  } else if (st === 1 || st === -1 || st === 3){
+    $("#pauseShield").classList.remove("show");
+  }
+}
+
+function onPlayerState(e){
+  const S = window.YT.PlayerState;
+  if (e.data === S.ENDED){ finishVideo(); }
+  else if (e.data === S.PAUSED){ if (!showingError) $("#pauseShield").classList.add("show"); }
+  else if (e.data === S.PLAYING){ playStarted = true; hideTapHint(); $("#pauseShield").classList.remove("show"); }
+  else if (e.data === S.BUFFERING){ hideTapHint(); }
+}
+
+function onPlayerError(e){
+  const code = e && e.data;
+  if (code === 153 && !autoRetried && current){
+    /* Referer·출처를 인정하지 않을 때: 쿠키 없는 임베드 도메인으로 한 번 더 시도 */
+    autoRetried = true;
+    startPlayer(current.v, { nocookie: true });
+    return;
+  }
+  if (code === 101 || code === 150){
+    showPlayerError("이 영상은 유튜브 밖에서는 열 수 없어요.", "유튜브에서 바로 볼 수 있어요.", { yt: true });
+  } else if (code === 100){
+    showPlayerError("이 영상은 볼 수 없어요.", "다른 책을 골라 볼까요.", { yt: false });
+  } else if (code === 153 || code === 152 || code === 2 || code === 5){
+    showPlayerError("영상을 켜지 못했어요.", "이 브라우저에서는 유튜브 재생이 막혀 있어요. 유튜브에서 바로 열어 볼까요?", { yt: true });
+  } else {
+    showPlayerError("영상을 켜지 못했어요.", "잠시 뒤에 다시 해 보거나 유튜브에서 바로 열어 볼까요?", { yt: true });
+  }
+}
+
+function showPlayerError(title, desc, opts){
+  opts = opts || {};
+  showingError = true;
+  if (location.protocol === "file:"){
+    title = "지금은 파일로 열려 있어요.";
+    desc = "인터넷 주소(https://…)로 열면 영상이 재생돼요.";
+  }
+  $("#pauseShield").classList.remove("show");
+  hideTapHint();
+  let box = document.querySelector(".error-card");
+  if (!box){
+    box = document.createElement("div");
+    box.className = "error-card";
+    $("#playerShell").appendChild(box);
+  }
+  const ytLink = (opts.yt && current && current.v)
+    ? `<a class="btn-solid" data-act="yt" href="${ytWatchUrl(current.v)}" target="_blank" rel="noopener" style="text-decoration:none">▶ 유튜브에서 열기</a>` : "";
+  box.innerHTML = `<span class="big">🌧️</span><h3>${title}</h3><p>${desc}</p>
+    <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;justify-content:center">
+      <button class="btn-ghost" data-act="list" type="button">다른 책 고르기</button>
+      <button class="btn-ghost" data-act="retry" type="button">다시 해 보기</button>${ytLink}
+    </div>`;
+  box.querySelector('[data-act="list"]').onclick = () => { cleanupPlayer(); hidePlayerScreen(); render(); };
+  box.querySelector('[data-act="retry"]').onclick = () => { clearErrorBox(); autoRetried = false; if (current) startPlayer(current.v); };
+}
+
+function clearErrorBox(){
+  showingError = false;
+  const b = document.querySelector(".error-card");
+  if (b) b.remove();
+}
+
+/* ---------- 영상 종료 → 다음 책 자동 넘김 ---------- */
+function finishVideo(){
+  if (!current) return;
+  const b = current;
+  if (!counted){ counted = true; state.watched = Math.min(dayLimit(), state.watched + 1); }
+  setDone(b.id, true);
+  save();
+  cleanupPlayer();
+  const nx = nextInStage(b);
+  const left = remaining();
+  render();
+  if (left <= 0){
+    hidePlayerScreen();
+    pendingBookId = null;
+    showEndModal();
+    return;
+  }
+  if (state.autoNext && nx){
+    toast("다음 책으로 넘어가요 · " + nx.en);
+    setTimeout(() => {
+      if (!playerOpen) return;
+      if ($("#endModal").classList.contains("open")) return;
+      openBook(nx.id, { auto: true });
+    }, 600);
+    return;
+  }
+  hidePlayerScreen();
+  showDoneModal(b, nx);
+}
+
+function showDoneModal(b, nx){
+  const left = remaining();
+  $("#doneTitle").textContent = nx ? "이 책 다 봤어요!" : STAGES[b.s].name + " 마지막 책까지 다 봤어요!";
+  $("#doneSub").innerHTML = `오늘 <b>${state.watched}편</b> 봤어요.` + (left > 0 ? ` 아직 ${left}편 더 볼 수 있어요.` : "");
+  const btn = $("#doneNext");
+  if (nx && left > 0){
+    btn.classList.remove("hidden");
+    btn.textContent = "▶ 다음 책 보기 · " + nx.en;
+    btn.onclick = () => { closeModal("doneModal"); openBook(nx.id); };
+  } else {
+    btn.classList.add("hidden");
+  }
+  $("#doneModal").classList.add("open");
+}
+
+function exitPlayer(){
+  if (!current){ cleanupPlayer(); hidePlayerScreen(); return; }
+  let t = 0, d = 0;
+  try { t = player && player.getCurrentTime ? player.getCurrentTime() : 0; d = player && player.getDuration ? player.getDuration() : 0; } catch (e) {}
+  /* 70% 이상 봤다면 한 편으로 인정 */
+  if (!counted && d > 0 && t / d >= 0.7){
+    counted = true; state.watched = Math.min(dayLimit(), state.watched + 1);
+    setDone(current.id, true); save();
+  }
+  cleanupPlayer();
+  hidePlayerScreen();
+  render();
+  if (remaining() <= 0) showEndModal();
+}
+
+function goNextManual(){
+  if (!current) return;
+  const nx = nextInStage(current);
+  if (!nx){ toast("이 단계의 마지막 책이에요"); return; }
+  let t = 0, d = 0;
+  try { t = player && player.getCurrentTime ? player.getCurrentTime() : 0; d = player && player.getDuration ? player.getDuration() : 0; } catch (e) {}
+  if (!counted && d > 0 && t / d >= 0.7){
+    counted = true; state.watched = Math.min(dayLimit(), state.watched + 1);
+    setDone(current.id, true); save();
+  }
+  cleanupPlayer();
+  hidePlayerScreen();
+  render();
+  if (remaining() <= 0){ pendingBookId = nx.id; showEndModal(); return; }
+  openBook(nx.id);
+}
+
+/* ---------- 보호자 확인 (3초 길게 → 계산 문제) ---------- */
+let gateAnswerValue = 0, gateOpen = false, gateAfter = null;
+function makeQuestion(){
+  const a = 12 + Math.floor(Math.random() * 78);
+  const b = 13 + Math.floor(Math.random() * 76);
+  if (Math.random() < 0.5){
+    gateAnswerValue = a + b;
+    $("#gateQ").textContent = `${a} + ${b} = ?`;
+  } else {
+    const m1 = 3 + Math.floor(Math.random() * 7);
+    const m2 = 3 + Math.floor(Math.random() * 8);
+    gateAnswerValue = m1 * m2;
+    $("#gateQ").textContent = `${m1} × ${m2} = ?`;
+  }
+}
+function openGate(cb){
+  if (gateOpen) return;
+  gateAfter = (typeof cb === "function") ? cb : null;
+  gateOpen = true;
+  makeQuestion();
+  $("#gateAnswer").value = "";
+  $("#gateErr").textContent = "";
+  $("#gateModal").classList.add("open");
+  setTimeout(() => { try { $("#gateAnswer").focus(); } catch (e) {} }, 180);
+}
+function closeGate(){
+  gateOpen = false;
+  $("#gateModal").classList.remove("open");
+}
+function submitGate(){
+  const val = ($("#gateAnswer").value || "").replace(/[^0-9]/g, "");
+  if (val && parseInt(val, 10) === gateAnswerValue){
+    closeGate();
+    if (gateAfter){ const f = gateAfter; gateAfter = null; f(); } else openPanel();
+  } else {
+    $("#gateErr").textContent = "정답이 아니에요. 다시 계산해 보세요.";
+    $("#gateAnswer").classList.add("wrong");
+    setTimeout(() => $("#gateAnswer").classList.remove("wrong"), 340);
+    makeQuestion();
+    $("#gateAnswer").value = "";
+  }
+}
+$("#gateCancel").onclick = closeGate;
+$("#gateOk").onclick = submitGate;
+$("#gateAnswer").addEventListener("keydown", e => { if (e.key === "Enter") submitGate(); });
+
+function bindLongPress(el){
+  if (!el) return;
+  let timer = null, started = 0, raf = null;
+  const ring = $("#lpRing"), bar = $("#lpBar");
+  function start(e){
+    if (e.type === "mousedown" && e.button !== 0) return;
+    started = Date.now();
+    ring.classList.add("show"); bar.style.width = "0%";
+    timer = setTimeout(() => { stop(); openGate(); }, 3000);
+    raf = setInterval(() => {
+      const p = Math.min(1, (Date.now() - started) / 3000);
+      bar.style.width = Math.round(p * 100) + "%";
+    }, 60);
+    e.preventDefault();
+  }
+  function stop(){
+    clearTimeout(timer); clearInterval(raf); timer = null; raf = null;
+    ring.classList.remove("show"); bar.style.width = "0%";
+  }
+  el.addEventListener("mousedown", start);
+  el.addEventListener("touchstart", start, { passive: false });
+  el.addEventListener("contextmenu", e => e.preventDefault());
+  ["mouseup", "mouseleave", "touchend", "touchcancel", "touchmove", "dragend"].forEach(ev => el.addEventListener(ev, stop));
+}
+bindLongPress($("#parentBtnHome"));
+
+/* ---------- 종료 · 마지막 1편 · 다음 책 ---------- */
+function showEndModal(){
+  rollover();
+  $("#endSub").innerHTML = `오늘 <b>${state.watched}편</b>을 다 봤어요.<br>내일 또 만나요 📚`;
+  $("#endModal").classList.add("open");
+}
+function showLastModal(){ $("#lastModal").classList.add("open"); }
+function closeModal(id){ $("#" + id).classList.remove("open"); }
+
+$("#endOk").onclick = () => { closeModal("endModal"); pendingBookId = null; render(); };
+$("#endParent").onclick = () => { closeModal("endModal"); openGate(grantBonus); };
+$("#lastLater").onclick = () => { closeModal("lastModal"); pendingBookId = null; };
+$("#lastGo").onclick = () => {
+  closeModal("lastModal");
+  const id = pendingBookId; pendingBookId = null;
+  if (!id) return;
+  skipLastWarn = true;
+  openBook(id);
+};
+$("#doneList").onclick = () => { closeModal("doneModal"); };
+
+function grantBonus(){
+  state.bonus = Math.min(5, (state.bonus || 0) + 1);
+  save();
+  const id = pendingBookId; pendingBookId = null;
+  if ($("#parentPanel").classList.contains("open")) renderPanel();
+  render();
+  toast("보호자 확인 완료 · 오늘 1편을 더 볼 수 있어요 📚");
+  if (id){ skipLastWarn = true; setTimeout(() => openBook(id, { auto: true }), 180); }
+}
+
+/* ---------- 보호자 패널 ---------- */
+function openPanel(){ renderPanel(); $("#parentPanel").classList.add("open"); }
+function closePanel(){ $("#parentPanel").classList.remove("open"); }
+$("#ppClose").onclick = closePanel;
+$("#parentPanel").addEventListener("click", e => { if (e.target === $("#parentPanel")) closePanel(); });
+
+function renderPanel(){
+  rollover();
+  $("#ppWatched").textContent = state.watched;
+  $("#ppLimit").textContent = dayLimit();
+  $("#limitVal").textContent = state.limit;
+  renderStageToggles();
+  renderPanelAuto();
+  const rows = ORDER.filter(s => BOOKS.some(b => b.s === s)).map(s => `${STAGES[s].name} ${stageDone(s)}/${BOOKS.filter(b => b.s === s).length}`);
+  $("#engProg").textContent = "정주행: " + rows.join(" · ");
+  updateQuotaUI();
+}
+
+function renderStageToggles(){
+  const stages = ORDER.filter(s => BOOKS.some(b => b.s === s));
+  const onN = stages.filter(stageOn).length;
+  $("#stCount").textContent = `${onN}/${stages.length} 켜짐`;
+  $("#stageToggleList").innerHTML = stages.map(s => {
+    const total = BOOKS.filter(b => b.s === s).length;
+    const on = stageOn(s);
+    return `<div class="strow${on ? "" : " off"}" data-s="${s}">
+      <div class="stn">${STAGES[s].name} · ${STAGES[s].label}</div>
+      <div class="stc">${total}편</div>
+      <button class="switch" type="button" role="switch" aria-checked="${on}" data-s="${s}" aria-label="${STAGES[s].name} ${on ? "보이기" : "숨기기"}"><i></i></button>
+    </div>`;
+  }).join("");
+}
+$("#stageToggleList").addEventListener("click", e => {
+  const b = e.target.closest(".switch");
+  if (!b) return;
+  const s = Number(b.dataset.s);
+  const off = new Set(state.stageOff.map(Number));
+  if (off.has(s)) off.delete(s); else off.add(s);
+  state.stageOff = Array.from(off);
+  save();
+  if (!stageOn(curStage) && visibleStages().length) curStage = visibleStages()[0];
+  renderTabs(); renderPanel(); render();
+  toast(off.has(s) ? `${STAGES[s].name}를 첫 화면에서 숨겼어요.` : `${STAGES[s].name}를 다시 보여 줘요.`);
+});
+
+function renderPanelAuto(){
+  const sw = $("#panelAutoSwitch");
+  if (sw) sw.setAttribute("aria-checked", String(!!state.autoNext));
+}
+function renderAutoBtn(){
+  const b = $("#autoNextBtn");
+  if (!b) return;
+  b.classList.toggle("on", !!state.autoNext);
+  b.setAttribute("aria-pressed", String(!!state.autoNext));
+  b.textContent = state.autoNext ? "🔁 다음 편 자동 재생 ON" : "⏸ 다음 편 자동 재생 OFF";
+}
+function toggleAutoNext(){
+  state.autoNext = !state.autoNext;
+  save();
+  renderAutoBtn(); renderPanelAuto();
+  toast(state.autoNext ? "다음 편 자동 재생을 켰어요." : "다음 편 자동 재생을 껐어요.");
+}
+$("#autoNextBtn").onclick = toggleAutoNext;
+$("#panelAutoSwitch").onclick = toggleAutoNext;
+
+$("#limitMinus").onclick = () => { state.limit = Math.max(1, state.limit - 1); save(); renderPanel(); render(); };
+$("#limitPlus").onclick = () => { state.limit = Math.min(10, state.limit + 1); save(); renderPanel(); render(); };
+$("#ppResetToday").onclick = () => { state.watched = 0; state.bonus = 0; state.date = todayStr(); save(); renderPanel(); render(); toast("오늘 기록을 초기화했어요."); };
+$("#ppResetProg").onclick = () => {
+  if (!confirm("체크 기록(정주행 진도)을 처음부터 다시 시작할까요?")) return;
+  BOOKS.forEach(b => localStorage.removeItem(KEY_CHK + b.id));
+  renderPanel(); render();
+  toast("체크 기록을 초기화했어요.");
+};
+
+/* ---------- 플레이어 버튼 ---------- */
+$("#pBack").onclick = exitPlayer;
+$("#pStop").onclick = exitPlayer;
+$("#pauseStop").onclick = exitPlayer;
+$("#pNext").onclick = goNextManual;
+$("#pauseResume").onclick = () => { try { player.playVideo(); } catch (e) {} $("#pauseShield").classList.remove("show"); };
+$("#tapHint").onclick = () => { hideTapHint(); watchStart = Date.now(); try { player && player.playVideo(); } catch (e) {} };
+$("#seekBack").onclick = () => { try { if (player && player.getCurrentTime) player.seekTo(Math.max(0, player.getCurrentTime() - 10), true); } catch (e) {} };
+$("#seekFwd").onclick = () => {
+  try {
+    if (player && player.getCurrentTime){
+      const d = player.getDuration ? player.getDuration() : 0;
+      const t = player.getCurrentTime() + 10;
+      player.seekTo(d > 0 ? Math.min(d, t) : t, true);
+    }
+  } catch (e) {}
+};
+$("#toggleFs").onclick = () => {
+  const el = $("#playerShell");
+  const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+  if (fsEl){ (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+  else if (el.requestFullscreen){ el.requestFullscreen().catch(() => {}); }
+  else if (el.webkitRequestFullscreen){ el.webkitRequestFullscreen(); }
+};
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && playerOpen && !document.fullscreenElement) exitPlayer();
+});
+
+/* ---------- 목록 이벤트 ---------- */
 $("#tabs").addEventListener("click", e => {
   const t = e.target.closest(".tab");
   if (!t) return;
@@ -728,7 +1648,7 @@ document.addEventListener("click", e => {
     card.classList.toggle("done", now);
     chk.setAttribute("aria-checked", String(now));
     refreshProgress();
-    const n = BOOKS.filter(x => x.s === b.s).length, d = stageDone(b.s);
+    const n = playList(b.s).length, d = stageDone(b.s);
     if (now) toast(d === n ? `🎉 ${STAGES[b.s].name} 다 봤어요!` : `체크! ${d}/${n}권`);
     return;
   }
@@ -747,14 +1667,13 @@ document.addEventListener("click", e => {
   const tap = e.target.closest(".book .tap");
   if (tap){
     const id = tap.closest(".book").dataset.id;
-    const b = BOOKS.find(x => x.id === id);
-    if (b) setContinue(b);
+    openBook(id);
   }
 });
 
 $("#contBtn").addEventListener("click", () => {
-  const box = $("#contBox");
-  window.open("https://www.youtube.com/watch?v=" + box.dataset.v, "_blank", "noopener");
+  const id = $("#contBox").dataset.id;
+  if (id) openBook(id);
 });
 
 $("#q").addEventListener("input", e => {
@@ -775,13 +1694,25 @@ $("#resetBtn").addEventListener("click", () => {
   toast("체크 기록을 지웠어요");
 });
 
-// boot
+document.addEventListener("visibilitychange", () => { if (!document.hidden && rollover() && !playerOpen) render(); });
+setInterval(() => { if (rollover() && !playerOpen) render(); }, 30000);
+
+window.addEventListener("beforeunload", () => {
+  if (current && player && !counted){
+    let t = 0, d = 0;
+    try { t = player.getCurrentTime() || 0; d = player.getDuration() || 0; } catch (e) {}
+    if (d > 0 && t / d >= 0.7){ counted = true; state.watched = Math.min(dayLimit(), state.watched + 1); save(); }
+  }
+});
+
+/* boot */
+renderTabs();
 (function(){
   let last = null;
   try { last = JSON.parse(localStorage.getItem(KEY_LAST) || "null"); } catch (e) {}
   if (last && last.id){
     const b = BOOKS.find(x => x.id === last.id);
-    if (b) { showContinue(b); }
+    if (b && stageOn(b.s)) showContinue(b);
   }
   render();
   const el = $("#tabs").querySelector(`.tab[data-s="${curStage}"]`);
